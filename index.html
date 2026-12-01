@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="My professional personal portfolio">
+<title>My Portfolio | Personal Website</title>
+
+<style>
+:root {
+  --accent:#9b72ff;
+  --bg:#0b0d18;
+  --surface:#141827;
+  --surface2:#1b2133;
+  --text:#f5f5ff;
+  --muted:#a4abc0;
+  --border:rgba(255,255,255,.09);
+  --shadow:0 15px 45px rgba(0,0,0,.22);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+
+body{
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  transition:.3s;
+}
+
+body.light{
+  --bg:#f5f6fc;
+  --surface:#fff;
+  --surface2:#eef0f8;
+  --text:#20243a;
+  --muted:#687086;
+  --border:rgba(0,0,0,.09);
+  --shadow:0 15px 40px rgba(30,40,80,.08);
+}
+
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+.container{width:min(1120px,90%);margin:auto}
+
+.accent{color:var(--accent)}
+
+.btn{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  padding:12px 21px;
+  border-radius:10px;
+  border:1px solid var(--accent);
+  background:var(--accent);
+  color:white;
+  font-weight:650;
+  transition:.25s;
+}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.btn-outline{background:transparent;color:var(--accent)}
+.btn-small{padding:7px 12px;font-size:13px}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+
+.navbar{
+  min-height:75px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.brand{font-size:23px;font-weight:850;letter-spacing:-1px}
+.brand span{color:var(--accent)}
+
+.nav-links{display:flex;gap:23px;align-items:center}
+.nav-links a{font-size:13px;color:var(--muted);transition:.2s}
+.nav-links a:hover{color:var(--accent)}
+
+.nav-actions{display:flex;gap:9px;align-items:center}
+.icon-btn{
+  width:39px;height:39px;
+  border-radius:10px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:var(--text);
+}
+
+.menu-btn{display:none}
+
+.hero{
+  min-height:640px;
+  display:grid;
+  grid-template-columns:1.35fr .8fr;
+  align-items:center;
+  gap:65px;
+  padding:85px 0;
+}
+
+.eyebrow{
+  display:inline-block;
+  padding:7px 15px;
+  background:#9b72ff19;
+  color:var(--accent);
+  border:1px solid #9b72ff44;
+  border-radius:30px;
+  font-size:13px;
+  margin-bottom:23px;
+}
+
+.hero h1{
+  font-size:clamp(40px,6vw,70px);
+  line-height:1.12;
+  letter-spacing:-2.5px;
+}
+
+.hero h2{font-size:22px;margin-top:15px;font-weight:500}
+.hero p{color:var(--muted);max-width:590px;margin:20px 0 28px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
+
+.profile-frame{
+  width:100%;
+  max-width:350px;
+  height:410px;
+  margin:auto;
+  padding:9px;
+  border:1px solid var(--accent);
+  border-radius:35px;
+  transform:rotate(2deg);
+  box-shadow:0 20px 70px #9b72ff20;
+  position:relative;
+}
+.profile-frame img{
+  width:100%;height:100%;
+  object-fit:cover;
+  border-radius:27px;
+}
+.profile-label{
+  position:absolute;
+  bottom:25px;left:-25px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:12px 18px;
+  border-radius:12px;
+  transform:rotate(-2deg);
+  box-shadow:var(--shadow);
+}
+
+section{padding:85px 0}
+
+.section-heading{text-align:center;margin-bottom:45px}
+.section-heading h2{font-size:clamp(28px,4vw,39px);letter-spacing:-1px}
+.section-heading p{color:var(--muted);margin-top:7px}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:26px;
+  box-shadow:var(--shadow);
+  transition:.25s;
+}
+.card:hover{border-color:#9b72ff66;transform:translateY(-4px)}
+.card h3{font-size:19px;margin-bottom:13px}
+.card p{color:var(--muted);font-size:14px}
+
+.info-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  border-bottom:1px solid var(--border);
+  padding:9px 0;
+  font-size:13px;
+}
+.info-row span:first-child{color:var(--muted)}
+.info-row span:last-child{text-align:right;overflow-wrap:anywhere}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-top:23px;
+}
+.stat{text-align:center;padding:20px 10px}
+.stat strong{font-size:27px;color:var(--accent);display:block}
+.stat span{font-size:12px;color:var(--muted)}
+
+.skill-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+.skill-item{margin-bottom:17px}
+.skill-top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+.skill-track{height:9px;border-radius:20px;background:var(--surface2);overflow:hidden}
+.skill-fill{height:100%;background:linear-gradient(90deg,var(--accent),#60c5ff);border-radius:20px}
+
+.project-grid,.gallery-grid,.certificate-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+.project-card{overflow:hidden;padding:0}
+.project-card img{
+  height:190px;width:100%;object-fit:cover;
+  background:var(--surface2);
+}
+.project-content{padding:21px}
+.project-content h3{margin-bottom:8px}
+.project-content p{margin-bottom:15px}
+.project-link{color:var(--accent);font-size:13px;font-weight:700}
+
+.timeline{max-width:800px;margin:auto}
+.timeline-item{
+  border-left:2px solid var(--accent);
+  padding:0 0 32px 25px;
+  position:relative;
+}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-item:before{
+  content:"";
+  position:absolute;left:-7px;top:5px;
+  height:12px;width:12px;border-radius:50%;
+  background:var(--accent);
+}
+.timeline-item small{color:var(--accent)}
+.timeline-item h3{margin:5px 0}
+.timeline-item p{color:var(--muted);font-size:14px}
+
+.gallery-grid img,.certificate-grid img{
+  width:100%;height:220px;object-fit:cover;
+  border-radius:13px;
+  border:1px solid var(--border);
+}
+
+.tag-list{display:flex;flex-wrap:wrap;gap:10px}
+.tag{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:7px 14px;
+  font-size:13px;
+}
+
+.contact-card{text-align:center;padding:45px 25px}
+.contact-card p{margin:12px 0 22px}
+.social-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.social-links a{
+  padding:9px 15px;
+  border-radius:9px;
+  background:var(--surface2);
+  color:var(--accent);
+  font-size:13px;
+}
+
+footer{
+  padding:30px 0;
+  text-align:center;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:13px;
+}
+
+.floating-edit{
+  position:fixed;
+  bottom:24px;right:24px;
+  z-index:30;
+  padding:14px 20px;
+  border:0;border-radius:50px;
+  background:var(--accent);
+  color:white;font-weight:700;
+  box-shadow:0 8px 30px #9b72ff55;
+}
+
+/* CUSTOMIZATION PANEL */
+
+.editor{
+  position:fixed;inset:0;
+  z-index:100;
+  background:#050611dd;
+  display:none;
+  overflow-y:auto;
+  padding:20px;
+}
+.editor.open{display:block}
+
+.editor-panel{
+  width:min(800px,100%);
+  margin:20px auto;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:27px;
+}
+.editor-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:20px;
+}
+.editor-header h2{font-size:24px}
+.editor h3{
+  color:var(--accent);
+  font-size:16px;
+  margin:27px 0 13px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.field input,.field textarea,.field select{
+  width:100%;padding:11px 13px;
+  border-radius:9px;
+  border:1px solid var(--border);
+  background:var(--bg);
+  color:var(--text);
+  outline:none;
+}
+.field input:focus,.field textarea:focus{border-color:var(--accent)}
+.field textarea{min-height:90px;resize:vertical}
+.field input[type=color]{height:45px;padding:4px}
+.field input[type=file]{padding:9px}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.editor-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.editor button,.editor-actions button{
+  border:0;border-radius:8px;padding:10px 15px;
+  background:var(--accent);color:white;
+}
+.editor .secondary{background:#586078}
+.editor .danger{background:#d74655}
+
+.entry-list{display:grid;gap:9px;margin:12px 0}
+.entry{
+  background:var(--surface2);
+  padding:12px;border-radius:9px;
+  display:flex;justify-content:space-between;gap:10px;
+  align-items:center;font-size:13px;
+}
+.entry button{background:#d74655;padding:5px 10px}
+
+.toast{
+  position:fixed;bottom:90px;left:50%;
+  transform:translateX(-50%);
+  background:var(--surface2);
+  border:1px solid var(--accent);
+  padding:12px 20px;border-radius:10px;
+  z-index:200;display:none;
+}
+
+@media(max-width:850px){
+  .nav-links{
+    display:none;position:absolute;top:75px;left:0;right:0;
+    background:var(--surface);padding:20px;
+    flex-direction:column;align-items:flex-start;
+    border-bottom:1px solid var(--border);
+  }
+  .nav-links.show{display:flex}
+  .menu-btn{display:inline-block}
+  .hero{grid-template-columns:1fr;text-align:center;gap:40px}
+  .hero p{margin-left:auto;margin-right:auto}
+  .hero-buttons{justify-content:center}
+  .profile-frame{max-width:270px;height:320px}
+  .project-grid,.gallery-grid,.certificate-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  section{padding:65px 0}
+  .about-grid,.skill-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .project-grid,.gallery-grid,.certificate-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .floating-edit{right:13px;bottom:15px}
+  .editor{padding:8px}
+  .editor-panel{padding:17px}
+}
+@media print{
+  header,.floating-edit,.editor,.toast{display:none!important}
+  body{background:white;color:black}
+  .card{box-shadow:none;break-inside:avoid}
+  section{padding:25px 0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container navbar">
+  <a href="#home" class="brand">MY<span>PORTFOLIO.</span></a>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="nav-actions">
+    <button class="icon-btn" onclick="toggleTheme()" title="Change theme">◐</button>
+    <button class="icon-btn menu-btn" onclick="document.getElementById('navLinks').classList.toggle('show')">☰</button>
+  </div>
+</div>
+</header>
+
+<main>
+<div class="container">
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <div>
+    <span class="eyebrow" id="heroTag">✦ WELCOME TO MY PORTFOLIO</span>
+    <h1>Hello, I'm <span class="accent" id="heroName">Your Name</span></h1>
+    <h2 id="heroRole">Your Professional Title</h2>
+    <p id="heroBio">Write a beautiful introduction about yourself here. Tell people who you are, what you do and what makes you unique.</p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn">Explore My Work ↗</a>
+      <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+  </div>
+
+  <div class="profile-frame">
+    <img id="profileImage" src="https://placehold.co/600x750/191c2c/ffffff?text=Your+Photo" alt="My profile">
+    <div class="profile-label">✦ <span id="profileCaption">Creative Mind</span></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-heading">
+    <h2>About <span class="accent">Me</span></h2>
+    <p>A little introduction about my life and personality</p>
+  </div>
+
+  <div class="about-grid">
+    <div class="card">
+      <h3>Who Am I?</h3>
+      <p id="aboutText">Write your full personal introduction here. You can talk about your background, interests, personality, ambitions, values and future goals.</p>
+    </div>
+    <div class="card">
+      <h3>Personal Information</h3>
+      <div id="personalInfo"></div>
+    </div>
+  </div>
+
+  <div class="stats" id="statsGrid"></div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-heading">
+    <h2>My <span class="accent">Skills</span></h2>
+    <p>My abilities, strengths and expertise</p>
+  </div>
+  <div class="card skill-grid" id="skillsGrid"></div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-heading">
+    <h2>My <span class="accent">Projects</span></h2>
+    <p>A showcase of my work and creativity</p>
+  </div>
+  <div class="project-grid" id="projectsGrid"></div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-heading">
+    <h2>Education & <span class="accent">Experience</span></h2>
+    <p>My academic and professional journey</p>
+  </div>
+  <div class="card timeline" id="educationGrid"></div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <div class="section-heading">
+    <h2>Certificates & <span class="accent">Achievements</span></h2>
+    <p>Milestones and accomplishments</p>
+  </div>
+  <div class="certificate-grid" id="certificatesGrid"></div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-heading">
+    <h2>My <span class="accent">Gallery</span></h2>
+    <p>Some memorable moments and pictures</p>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<!-- HOBBIES -->
+<section id="interests">
+  <div class="section-heading">
+    <h2>Hobbies & <span class="accent">Interests</span></h2>
+  </div>
+  <div class="card">
+    <div class="tag-list" id="hobbiesGrid"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-heading">
+    <h2>Let's <span class="accent">Connect</span></h2>
+    <p>Feel free to contact me</p>
+  </div>
+  <div class="card contact-card">
+    <h2 id="contactName">Your Name</h2>
+    <p id="contactMessage">Thank you for visiting my portfolio. I would love to hear from you!</p>
+    <a class="btn" id="emailLink" href="mailto:your@email.com">✉ Send Me an Email</a>
+    <div class="social-links" id="socialLinks"></div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <p>© <span id="currentYear"></span> <span id="footerName">Your Name</span>. All Rights Reserved.</p>
+  <p>Designed with passion and creativity.</p>
+</footer>
+
+<button class="floating-edit" onclick="openEditor()">⚙ Edit Portfolio</button>
+
+<div class="toast" id="toast"></div>
+
+<!-- EDITOR -->
+<div class="editor" id="editor">
+<div class="editor-panel">
+
+<div class="editor-header">
+  <div>
+    <h2>⚙ Portfolio Studio</h2>
+    <p style="color:var(--muted);font-size:13px">Manage and customize your website</p>
+  </div>
+  <button onclick="closeEditor()">✕</button>
+</div>
+
+<h3>👤 Basic Information</h3>
+
+<div class="form-grid">
+  <div class="field"><label>Full Name</label><input id="fName"></div>
+  <div class="field"><label>Professional Title</label><input id="fRole"></div>
+  <div class="field"><label>Age</label><input id="fAge"></div>
+  <div class="field"><label>Gender (optional)</label><input id="fGender"></div>
+  <div class="field"><label>Nationality</label><input id="fNationality"></div>
+  <div class="field"><label>Location</label><input id="fLocation"></div>
+  <div class="field"><label>Email</label><input id="fEmail" type="email"></div>
+  <div class="field"><label>Phone</label><input id="fPhone"></div>
+  <div class="field"><label>Languages</label><input id="fLanguages"></div>
+  <div class="field"><label>Marital status (optional)</label><input id="fMarital"></div>
+</div>
+
+<div class="field">
+<label>Short introduction</label>
+<textarea id="fBio"></textarea>
+</div>
+<div class="field">
+<label>About yourself (long introduction)</label>
+<textarea id="fAbout"></textarea>
+</div>
+<div class="field">
+<label>Profile caption</label>
+<input id="fCaption">
+</div>
+
+<h3>📸 Profile Picture & Images</h3>
+<div class="field">
+<label>Profile photograph</label>
+<input type="file" id="fPhoto" accept="image/*">
+</div>
+<div class="field">
+<label>Upload multiple gallery photographs</label>
+<input type="file" id="fGallery" accept="image/*" multiple>
+</div>
+
+<h3>🎨 Appearance</h3>
+<div class="form-grid">
+  <div class="field">
+    <label>Accent color</label>
+    <input type="color" id="fColor" value="#9b72ff">
+  </div>
+  <div class="field">
+    <label>Website theme</label>
+    <select id="fTheme">
+      <option value="dark">Dark</option>
+      <option value="light">Light</option>
+    </select>
+  </div>
+</div>
+
+<h3>📊 Statistics</h3>
+<div class="field">
+<label>Statistics (one per line: Number | Label)</label>
+<textarea id="fStats" placeholder="10+ | Projects&#10;5 | Certificates&#10;3 | Years Experience"></textarea>
+</div>
+
+<h3>💻 Skills</h3>
+<div class="form-grid">
+  <div class="field"><label>Skill name</label><input id="skillName" placeholder="Web Development"></div>
+  <div class="field"><label>Proficiency (0-100)</label><input id="skillLevel" type="number" min="0" max="100" value="80"></div>
+</div>
+<button onclick="addSkill()">+ Add Skill</button>
+<div class="entry-list" id="skillEntries"></div>
+
+<h3>🚀 Projects</h3>
+<div class="field"><label>Project title</label><input id="projectName"></div>
+<div class="field"><label>Description</label><textarea id="projectDesc"></textarea></div>
+<div class="field"><label>Project image</label><input type="file" id="projectPhoto" accept="image/*"></div>
+<div class="field"><label>Project link (optional)</label><input id="projectLink" placeholder="https://..."></div>
+<button onclick="addProject()">+ Add Project</button>
+<div class="entry-list" id="projectEntries"></div>
+
+<h3>🎓 Education & Work Experience</h3>
+<div class="field"><label>Degree / Position</label><input id="eduTitle"></div>
+<div class="field"><label>Institution / Company</label><input id="eduPlace"></div>
+<div class="field"><label>Year / Duration</label><input id="eduYear"></div>
+<div class="field"><label>Description</label><textarea id="eduDesc"></textarea></div>
+<button onclick="addEducation()">+ Add Education / Experience</button>
+<div class="entry-list" id="eduEntries"></div>
+
+<h3>🏆 Certificates & Achievements</h3>
+<div class="field"><label>Certificate / Achievement name</label><input id="certName"></div>
+<div class="field"><label>Issuing organization</label><input id="certIssuer"></div>
+<div class="field"><label>Certificate image (optional)</label><input type="file" id="certPhoto" accept="image/*"></div>
+<button onclick="addCertificate()">+ Add Certificate</button>
+<div class="entry-list" id="certEntries"></div>
+
+<h3>❤️ Hobbies & Interests</h3>
+<div class="field"><label>Hobby / Interest</label><input id="hobbyName" placeholder="Photography"></div>
+<button onclick="addHobby()">+ Add Hobby</button>
+<div class="entry-list" id="hobbyEntries"></div>
+
+<h3>🌐 Social Media Links</h3>
+<div class="form-grid">
+  <div class="field"><label>Facebook</label><input id="fFacebook"></div>
+  <div class="field"><label>Instagram</label><input id="fInstagram"></div>
+  <div class="field"><label>LinkedIn</label><input id="fLinkedin"></div>
+  <div class="field"><label>GitHub</label><input id="fGithub"></div>
+  <div class="field"><label>YouTube</label><input id="fYoutube"></div>
+  <div class="field"><label>Website</label><input id="fWebsite"></div>
+</div>
+
+<h3>📥 Backup & Export</h3>
+<div class="field">
+<label>Import previously exported portfolio JSON</label>
+<input type="file" id="importFile" accept=".json,application/json">
+</div>
+
+<div class="editor-actions">
+  <button onclick="saveData()">💾 Save Portfolio</button>
+  <button class="secondary" onclick="exportJSON()">⬇ Backup JSON</button>
+  <button class="secondary" onclick="exportHTML()">🌐 Download HTML</button>
+  <button class="secondary" onclick="window.print()">🖨 Save PDF</button>
+  <button class="secondary" onclick="closeEditor()">Close</button>
+  <button class="danger" onclick="resetData()">Reset Everything</button>
+</div>
+
+<p style="color:var(--muted);font-size:12px;margin-top:18px">
+Your changes are saved in this browser. Export a JSON backup regularly to protect your information.
+</p>
+
+</div>
+</div>
+
+<script>
+const KEY = "professionalPortfolioV1";
+
+const initialData = {
+  name:"Your Name",
+  role:"Creative Professional",
+  age:"",
+  gender:"",
+  nationality:"",
+  location:"",
+  email:"",
+  phone:"",
+  languages:"",
+  marital:"",
+  bio:"Welcome to my personal portfolio. I am passionate about learning, creativity and building meaningful things.",
+  about:"Write about your background, personality, interests, ambitions and future goals here.",
+  caption:"Creative Mind",
+  photo:"",
+  color:"#9b72ff",
+  theme:"dark",
+  stats:[],
+  skills:[
+    {name:"Communication",level:85},
+    {name:"Creativity",level:90}
+  ],
+  projects:[],
+  education:[],
+  certificates:[],
+  gallery:[],
+  hobbies:[],
+  socials:{
+    Facebook:"",Instagram:"",LinkedIn:"",
+    GitHub:"",YouTube:"",Website:""
+  }
+};
+
+let data = loadData();
+
+function loadData(){
+  try{
+    const saved=localStorage.getItem(KEY);
+    if(!saved)return structuredClone(initialData);
+    return {...structuredClone(initialData),...JSON.parse(saved)};
+  }catch(e){
+    return structuredClone(initialData);
+  }
+}
+
+function saveLocal(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify(data));
+    return true;
+  }catch(e){
+    alert("Storage is full. Please use smaller images or export your backup.");
+    return false;
+  }
+}
+
+function el(id){return document.getElementById(id)}
+
+function safe(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function validURL(url){
+  try{
+    const u=new URL(url);
+    return ["http:","https:"].includes(u.protocol)?u.href:"";
+  }catch{return ""}
+}
+
+function toast(message){
+  const t=el("toast");
+  t.textContent=message;
+  t.style.display="block";
+  setTimeout(()=>t.style.display="none",2600);
+}
+
+function openEditor(){
+  fillEditor();
+  el("editor").classList.add("open");
+}
+
+function closeEditor(){
+  el("editor").classList.remove("open");
+}
+
+function toggleTheme(){
+  document.body.classList.toggle("light");
+  data.theme=document.body.classList.contains("light")?"light":"dark";
+  saveLocal();
+}
+
+function setTheme(){
+  document.body.classList.toggle("light",data.theme==="light");
+  document.documentElement.style.setProperty("--accent",data.color||"#9b72ff");
+}
+
+function render(){
+  setTheme();
+
+  el("heroName").textContent=data.name;
+  el("heroRole").textContent=data.role;
+  el("heroBio").textContent=data.bio;
+  el("aboutText").textContent=data.about;
+  el("profileCaption").textContent=data.caption;
+  el("contactName").textContent=data.name;
+  el("footerName").textContent=data.name;
+  el("currentYear").textContent=new Date().getFullYear();
+
+  el("profileImage").src=data.photo||
+    "https://placehold.co/600x750/191c2c/ffffff?text=Your+Photo";
+
+  const info=[
+    ["Full Name",data.name],
+    ["Age",data.age],
+    ["Gender",data.gender],
+    ["Nationality",data.nationality],
+    ["Location",data.location],
+    ["Email",data.email],
+    ["Phone",data.phone],
+    ["Languages",data.languages],
+    ["Marital Status",data.marital]
+  ];
+
+  el("personalInfo").innerHTML=info
+    .filter(x=>x[1])
+    .map(x=>`<div class="info-row"><span>${safe(x[0])}</span><span>${safe(x[1])}</span></div>`)
+    .join("")||"<p>No information added yet.</p>";
+
+  el("statsGrid").innerHTML=data.stats.map(s=>
+    `<div class="card stat"><strong>${safe(s.number)}</strong><span>${safe(s.label)}</span></div>`
+  ).join("");
+
+  el("skillsGrid").innerHTML=data.skills.map(s=>
+    `<div class="skill-item">
+      <div class="skill-top"><strong>${safe(s.name)}</strong><span>${s.level}%</span></div>
+      <div class="skill-track"><div class="skill-fill" style="width:${s.level}%"></div></div>
+    </div>`
+  ).join("")||"<p>No skills added yet.</p>";
+
+  el("projectsGrid").innerHTML=data.projects.map(p=>
+    `<article class="card project-card">
+      ${p.image?`<img src="${p.image}" alt="${safe(p.name)}">`:""}
+      <div class="project-content">
+        <h3>${safe(p.name)}</h3>
+        <p>${safe(p.desc)}</p>
+        ${validURL(p.link)?`<a class="project-link" href="${safe(validURL(p.link))}" target="_blank" rel="noopener">View Project ↗</a>`:""}
+      </div>
+    </article>`
+  ).join("")||'<div class="card"><p>Add your projects from the customization panel.</p></div>';
+
+  el("educationGrid").innerHTML=data.education.map(e=>
+    `<div class="timeline-item">
+      <small>${safe(e.year)}</small>
+      <h3>${safe(e.title)}</h3>
+      <strong>${safe(e.place)}</strong>
+      <p>${safe(e.desc)}</p>
+    </div>`
+  ).join("")||"<p>Add your educational or professional experience.</p>";
+
+  el("certificatesGrid").innerHTML=data.certificates.map(c=>
+    `<div class="card">
+      ${c.image?`<img src="${c.image}" alt="${safe(c.name)}" style="width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:15px">`:""}
+      <h3>${safe(c.name)}</h3><p>${safe(c.issuer)}</p>
+    </div>`
+  ).join("")||'<div class="card"><p>Your certificates will appear here.</p></div>';
+
+  el("galleryGrid").innerHTML=data.gallery.map((src,i)=>
+    `<img src="${src}" alt="Gallery image ${i+1}" loading="lazy">`
+  ).join("")||'<div class="card"><p>Upload photographs to display your gallery.</p></div>';
+
+  el("hobbiesGrid").innerHTML=data.hobbies.map(h=>
+    `<span class="tag">${safe(h)}</span>`
+  ).join("")||"<span class='tag'>Add your interests</span>";
+
+  el("emailLink").href=data.email?
+    "mailto:"+encodeURIComponent(data.email):"mailto:";
+
+  el("socialLinks").innerHTML=Object.entries(data.socials)
+    .filter(([k,v])=>validURL(v))
+    .map(([k,v])=>`<a href="${safe(validURL(v))}" target="_blank" rel="noopener">${safe(k)} ↗</a>`)
+    .join("");
+
+  el("contactMessage").textContent=data.email?
+    "Email me at "+data.email:"Thank you for visiting my portfolio. Feel free to connect with me.";
+
+  renderEntries();
+}
+
+function fillEditor(){
+  const fields={
+    fName:"name",fRole:"role",fAge:"age",
+    fGender:"gender",fNationality:"nationality",
+    fLocation:"location",fEmail:"email",fPhone:"phone",
+    fLanguages:"languages",fMarital:"marital",
+    fBio:"bio",fAbout:"about",fCaption:"caption",
+    fColor:"color",fTheme:"theme"
+  };
+
+  for(const [id,key] of Object.entries(fields))el(id).value=data[key]||"";
+
+  el("fStats").value=data.stats.map(s=>s.number+" | "+s.label).join("\n");
+
+  const socialIds={
+    fFacebook:"Facebook",fInstagram:"Instagram",
+    fLinkedin:"LinkedIn",fGithub:"GitHub",
+    fYoutube:"YouTube",fWebsite:"Website"
+  };
+
+  for(const [id,key] of Object.entries(socialIds)){
+    el(id).value=data.socials[key]||"";
+  }
+
+  renderEntries();
+}
+
+function readFields(){
+  const fields={
+    fName:"name",fRole:"role",fAge:"age",
+    fGender:"gender",fNationality:"nationality",
+    fLocation:"location",fEmail:"email",fPhone:"phone",
+    fLanguages:"languages",fMarital:"marital",
+    fBio:"bio",fAbout:"about",fCaption:"caption",
+    fColor:"color",fTheme:"theme"
+  };
+
+  for(const [id,key] of Object.entries(fields)){
+    data[key]=el(id).value.trim();
+  }
+
+  data.stats=el("fStats").value.split("\n")
+    .filter(x=>x.includes("|"))
+    .map(x=>{
+      const a=x.split("|");
+      return {number:a[0].trim(),label:a.slice(1).join("|").trim()};
+    }).filter(x=>x.label);
+
+  const socialIds={
+    fFacebook:"Facebook",fInstagram:"Instagram",
+    fLinkedin:"LinkedIn",fGithub:"GitHub",
+    fYoutube:"YouTube",fWebsite:"Website"
+  };
+
+  for(const [id,key] of Object.entries(socialIds)){
+    data.socials[key]=el(id).value.trim();
+  }
+}
+
+function readImage(file){
+  return new Promise((resolve,reject)=>{
+    if(!file){resolve("");return}
+    if(!file.type.startsWith("image/")){
+      reject(new Error("Please select an image file."));
+      return;
+    }
+    if(file.size>2*1024*1024){
+      reject(new Error("Please use images smaller than 2 MB."));
+      return;
+    }
+
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=()=>reject(new Error("Could not read image."));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function saveData(){
+  readFields();
+
+  try{
+    const photo=el("fPhoto").files[0];
+    if(photo)data.photo=await readImage(photo);
+
+    saveLocal();
+    render();
+    toast("Portfolio saved successfully!");
+  }catch(e){
+    toast(e.message);
+  }
+}
+
+function addSkill(){
+  const name=el("skillName").value.trim();
+  const level=Number(el("skillLevel").value);
+
+  if(!name)return toast("Enter a skill name.");
+  if(!Number.isFinite(level)||level<0||level>100)
+    return toast("Enter a percentage from 0 to 100.");
+
+  data.skills.push({name,level});
+  el("skillName").value="";
+  saveLocal();render();
+}
+
+async function addProject(){
+  const name=el("projectName").value.trim();
+  if(!name)return toast("Enter a project title.");
+
+  try{
+    const image=await readImage(el("projectPhoto").files[0]);
+    data.projects.push({
+      name,
+      desc:el("projectDesc").value.trim(),
+      image,
+      link:el("projectLink").value.trim()
+    });
+    ["projectName","projectDesc","projectPhoto","projectLink"].forEach(id=>el(id).value="");
+    saveLocal();render();
+  }catch(e){toast(e.message)}
+}
+
+function addEducation(){
+  const title=el("eduTitle").value.trim();
+  if(!title)return toast("Enter a title.");
+
+  data.education.push({
+    title,
+    place:el("eduPlace").value.trim(),
+    year:el("eduYear").value.trim(),
+    desc:el("eduDesc").value.trim()
+  });
+
+  ["eduTitle","eduPlace","eduYear","eduDesc"].forEach(id=>el(id).value="");
+  saveLocal();render();
+}
+
+async function addCertificate(){
+  const name=el("certName").value.trim();
+  if(!name)return toast("Enter a certificate name.");
+
+  try{
+    const image=await readImage(el("certPhoto").files[0]);
+    data.certificates.push({
+      name,
+      issuer:el("certIssuer").value.trim(),
+      image
+    });
+    ["certName","certIssuer","certPhoto"].forEach(id=>el(id).value="");
+    saveLocal();render();
+  }catch(e){toast(e.message)}
+}
+
+function addHobby(){
+  const name=el("hobbyName").value.trim();
+  if(!name)return toast("Enter a hobby.");
+  data.hobbies.push(name);
+  el("hobbyName").value="";
+  saveLocal();render();
+}
+
+async function addGallery(){
+  const files=[...el("fGallery").files];
+  if(!files.length)return;
+
+  try{
+    for(const file of files){
+      data.gallery.push(await readImage(file));
+    }
+    el("fGallery").value="";
+    saveLocal();render();
+    toast("Gallery updated!");
+  }catch(e){toast(e.message)}
+}
+
+function removeItem(type,index){
+  if(!confirm("Are you sure you want to delete this item?"))return;
+  data[type].splice(index,1);
+  saveLocal();render();
+}
+
+function renderEntries(){
+  const lists=[
+    ["skills","skillEntries",x=>x.name+" — "+x.level+"%"],
+    ["projects","projectEntries",x=>x.name],
+    ["education","eduEntries",x=>x.title+" — "+x.year],
+    ["certificates","certEntries",x=>x.name],
+    ["hobbies","hobbyEntries",x=>x]
+  ];
+
+  for(const [type,id,label] of lists){
+    el(id).innerHTML=data[type].map((x,i)=>
+      `<div class="entry">
+        <span>${safe(label(x))}</span>
+        <button onclick="removeItem('${type}',${i})">Delete</button>
+      </div>`
+    ).join("");
+  }
+}
+
+function exportJSON(){
+  readFields();
+  saveLocal();
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  downloadBlob(blob,"my-portfolio-backup.json");
+}
+
+function downloadBlob(blob,name){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download=name;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+el("importFile").addEventListener("change",async e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+
+  try{
+    const imported=JSON.parse(await file.text());
+    if(!imported||typeof imported!=="object"||Array.isArray(imported))
+      throw new Error("Invalid backup.");
+
+    if(!confirm("Replace your current portfolio with this backup?"))return;
+
+    data={
+      ...structuredClone(initialData),
+      ...imported,
+      socials:{...initialData.socials,...(imported.socials||{})}
+    };
+
+    saveLocal();render();fillEditor();
+    toast("Portfolio imported successfully!");
+  }catch(err){toast("Invalid JSON backup file.")}
+  e.target.value="";
+});
+
+async function exportHTML(){
+  readFields();
+  saveLocal();
+
+  // Save current portfolio data inside the downloaded HTML.
+  const html=document.documentElement.cloneNode(true);
+  const script=html.querySelector("script");
+  const source=script.textContent;
+  const marker="let data = loadData();";
+
+  if(!source.includes(marker))return toast("Export failed.");
+
+  const replacement="let data = "+JSON.stringify(data)+";";
+  script.textContent=source.replace(marker,replacement);
+
+  // Remove the editor and customization button in exported website.
+  html.querySelector("#editor")?.remove();
+  html.querySelector(".floating-edit")?.remove();
+  html.querySelector("#toast")?.remove();
+
+  const output="<!DOCTYPE html>\n"+html.outerHTML;
+  downloadBlob(new Blob([output],{type:"text/html"}),"my-personal-portfolio.html");
+
+  toast("Your website has been exported!");
+}
+
+function resetData(){
+  if(!confirm("This will permanently reset your portfolio data in this browser. Continue?"))return;
+  localStorage.removeItem(KEY);
+  data=structuredClone(initialData);
+  render();fillEditor();
+  toast("Portfolio reset.");
+}
+
+el("fPhoto").addEventListener("change",async e=>{
+  try{
+    if(e.target.files[0]){
+      const preview=await readImage(e.target.files[0]);
+      data.photo=preview;
+      render();
+    }
+  }catch(err){toast(err.message)}
+});
+
+el("fGallery").addEventListener("change",addGallery);
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closeEditor();
+});
+
+render();
+</script>
+</body>
+</html>
